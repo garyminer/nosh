@@ -264,7 +264,12 @@ textarea.input { min-height: 78px; resize: vertical; }
   background: var(--paper); border-top: 1px solid var(--line);
 }
 .addbar .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 8px; }
-.addbar .input { border-radius: 999px; }
+.addbar .input { border-radius: 999px; border: 2px solid #ffffff; }
+.addbar .input:focus { border-color: #ffffff; box-shadow: 0 0 0 3px var(--accent); }
+/* White disappears on the light theme's white bar, so use a dark outline there. */
+@media (prefers-color-scheme: light) {
+  .addbar .input, .addbar .input:focus { border-color: var(--ink); }
+}
 
 /* "Did you mean …?" — sits where the suggestions would, above the add bar. */
 .nearbar {
